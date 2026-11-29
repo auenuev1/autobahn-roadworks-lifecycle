@@ -1,0 +1,13 @@
+# yaml file for continuous integration (CI), regular repository integration and automated testing
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 # download the code
+      - uses: astral-sh/setup-uv@v5 # install uv into CI environment
+      - run: uv sync --dev
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
