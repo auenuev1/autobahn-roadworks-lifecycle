@@ -1,0 +1,7 @@
+1. 237 roadworks on the A1: 161 long-term (ROADWORKS) and 76 short-term (SHORT_TERM_ROADWORKS). 90 are future (announced, not yet active), 147 are active.
+2. Long-term roadworks have a structured startTimestamp, but the end date exists only in German text: “Ende: 19.12.26 um 00:00 Uhr”. Parsing it with a regex is a real data engineering step.
+3. There are two end dates: the end of the current phase and the end of the overall measure (“Ende der Gesamtmaßnahme”). Either can slip, so we can ask two questions: do phases overrun, and does the whole project overrun?
+4. Short-term roadworks are single-day windows in text (as in your earlier accident cleanup example). They have no overrun story, so we exclude them from the lifecycle analysis and keep them only as context.
+5. future lets us track the pre-start phase: does an announced start date slip before the work begins?
+6. Data quality example: length can be “konnte nicht ermittelt werden” (could not be determined). Missing values written as text are exactly what data contracts are for.
+7. The identifier contains a number (2026-045895) and the phase start date. My hypothesis is that the first part identifies the measure and the whole string identifies the phase, so the full identifier would change at a new phase. That is only a hypothesis, and Phase 1 snapshots will test it.

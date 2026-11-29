@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 
-from transit_pulse.config import LOCAL_TZ
+from roadworks_lifecycle.config import LOCAL_TZ
 
 
 def test_utc_to_local_conversion():

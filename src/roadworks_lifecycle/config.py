@@ -5,5 +5,5 @@ from zoneinfo import ZoneInfo
 
 AGENCY_NAME = "LA Metro"
 # All schedule times are local; we store timestamps in UTC and convert explicitly.
-LOCAL_TZ = ZoneInfo("America/Los_Angeles")
+LOCAL_TZ = ZoneInfo("Europe/Berlin")
 DATA_DIR = Path("data")
