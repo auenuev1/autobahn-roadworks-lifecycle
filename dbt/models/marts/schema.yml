@@ -5,6 +5,18 @@ models:
     columns:
       - name: identifier
         tests: [unique, not_null]
+      - name: measure_id
+        tests: [not_null]
+      - name: first_seen
+        tests: [not_null]
+      - name: still_in_feed
+        tests: [not_null]
+
+  - name: fct_measure_lifecycle
+    description: One row per measure (project), which can contain several phases.
+    columns:
+      - name: measure_id
+        tests: [unique, not_null]
       - name: first_seen
         tests: [not_null]
       - name: still_in_feed
