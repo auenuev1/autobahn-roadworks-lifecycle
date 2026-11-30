@@ -1,6 +1,6 @@
 """Streamlit dashboard: do announced Autobahn roadworks end on time?"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import duckdb
@@ -27,8 +27,7 @@ def load(name: str):
 st.set_page_config(page_title="Autobahn Roadworks Lifecycle", layout="wide")
 st.title("Do Autobahn roadworks end on time?")
 st.caption(
-    "Source: Autobahn GmbH open API; hourly snapshots collected by this project. "
-    "All times UTC."
+    "Source: Autobahn GmbH open API; hourly snapshots collected by this project. All times UTC."
 )
 
 snapshots = load("snapshot_log")
@@ -36,10 +35,8 @@ measures = load("fct_measure_lifecycle")
 phases = load("fct_phase_lifecycle")
 latest = load("latest_roadworks")
 
-now = datetime.now(timezone.utc).replace(tzinfo=None)
-hours_since = (
-    now - snapshots["snapshot_ts"].max().to_pydatetime()
-).total_seconds() / 3600
+now = datetime.now(UTC).replace(tzinfo=None)
+hours_since = (now - snapshots["snapshot_ts"].max().to_pydatetime()).total_seconds() / 3600
 
 c1, c2, c3, c4, c5 = st.columns(5)
 c1.metric("Snapshots", len(snapshots))

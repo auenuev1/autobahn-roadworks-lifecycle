@@ -3,5 +3,6 @@ roadworks:
   outputs:
     dev:
       type: duckdb
-      path: ../data/roadworks.duckdb
+      # path: ../data/roadworks.duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../data/roadworks.duckdb') }}"
       threads: 1
