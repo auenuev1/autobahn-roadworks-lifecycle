@@ -9,6 +9,7 @@ import httpx
 
 from roadworks_lifecycle.checks import run_checks
 from roadworks_lifecycle.collector import USER_AGENT, collect_snapshot
+from roadworks_lifecycle.export import export_serving
 from roadworks_lifecycle.load_bronze import load_bronze
 from roadworks_lifecycle.silver import build_silver
 
@@ -66,6 +67,12 @@ def dbt_marts() -> dg.MaterializeResult:
     return dg.MaterializeResult(metadata={"dbt_output_tail": result.stdout[-500:]})
 
 
+@dg.asset(deps=[dbt_marts])
+def serving_layer() -> dg.MaterializeResult:
+    """Export final tables to Parquet for the dashboard."""
+    return dg.MaterializeResult(metadata=export_serving())
+
+
 hourly_job = dg.define_asset_job("hourly_pipeline", selection=dg.AssetSelection.all())
 hourly_schedule = dg.ScheduleDefinition(
     job=hourly_job, cron_schedule="5 * * * *", execution_timezone="UTC"
@@ -77,6 +84,7 @@ defs = dg.Definitions(
         bronze_roadworks,
         silver_roadworks_snapshot,
         dbt_marts,
+        serving_layer,
     ],
     asset_checks=[silver_quality_checks],
     jobs=[hourly_job],

@@ -12,6 +12,7 @@ dependencies = [
     "dagster-webserver>=1.13.31",
     "duckdb>=2.0.1",
     "httpx>=0.29.0",
+    "streamlit>=1.67.0",
 ]
 
 [project.scripts]
@@ -38,3 +39,5 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
+[tool.dagster]
+module_name = "roadworks_lifecycle.definitions"
