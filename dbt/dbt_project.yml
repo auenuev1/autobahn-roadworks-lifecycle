@@ -1,0 +1,15 @@
+name: roadworks
+version: "0.1.0"
+profile: roadworks
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  roadworks:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+      

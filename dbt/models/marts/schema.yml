@@ -1,0 +1,11 @@
+version: 2
+models:
+  - name: fct_phase_lifecycle
+    description: One row per roadwork phase (identifier) with first/last seen and announced end changes.
+    columns:
+      - name: identifier
+        tests: [unique, not_null]
+      - name: first_seen
+        tests: [not_null]
+      - name: still_in_feed
+        tests: [not_null]

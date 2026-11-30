@@ -1,0 +1,7 @@
+roadworks:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/roadworks.duckdb
+      threads: 1
