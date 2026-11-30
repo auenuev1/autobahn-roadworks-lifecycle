@@ -13,7 +13,7 @@ import httpx
 from roadworks_lifecycle.config import DATA_DIR
 
 BASE_URL = "https://verkehr.autobahn.de/o/autobahn"
-USER_AGENT = "roadworks-lifecycle/0.1 (portfolio project; contact: YOUR_EMAIL)"
+USER_AGENT = "roadworks-lifecycle/0.1"
 REQUEST_PAUSE_SECONDS = 0.3
 MAX_RETRIES = 3
 RAW_DIR = DATA_DIR / "raw" / "roadworks"
