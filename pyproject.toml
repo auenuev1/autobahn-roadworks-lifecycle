@@ -8,6 +8,8 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "dagster>=1.13.31",
+    "dagster-webserver>=1.13.31",
     "duckdb>=2.0.1",
     "httpx>=0.29.0",
 ]
