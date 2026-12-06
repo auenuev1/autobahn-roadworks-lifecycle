@@ -5,14 +5,14 @@ the *current* state, so this project collects regular snapshots and builds the
 history that the API does not provide: when roadworks appear, how their announced
 end dates move, and when they leave the feed.
 
-![Dashboard](docs/dashboard.png)
+![Dashboard (demo data, portion)](docs/dashboard_partly.png)
 
 ## Early findings
 These are early indicators from a short observation window, not statistics.
 
-- Observation window: <first date> to <last date> (<N> snapshots; data in <X>% of the hourly slots)
-- <P> projects tracked: <a> with a later announced end, <b> with an earlier one, the rest unchanged so far
-- Phases (parts of a project) change their end dates more often (<c> of <Q>) than whole projects
+- Observation window: 2026-11-29 21:40:52 to 2026-12-06 14:05:04 (99 snapshots; data in 97 of 160 (60%) of the hourly slots)
+- 497 projects tracked: 35 with a later announced end, 6 with an earlier one, the rest unchanged so far
+- Phases (parts of a project) change their end dates more often (129 of 1800) than whole projects
 - Limits: a roadwork leaving the feed does not prove it was finished, and collection has gaps (see the coverage chart in the dashboard)
 
 ## Architecture
