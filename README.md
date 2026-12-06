@@ -19,7 +19,6 @@ These are early indicators from a short observation window, not statistics.
 ```mermaid
 flowchart LR
     API[Autobahn API] --> RAW[Raw snapshots .json.gz]
-    GHA[GitHub Actions, every 3 h] -.-> RAW
     RAW --> BRONZE[(DuckDB bronze)]
     BRONZE --> SILVER[(Silver + quality checks)]
     SILVER --> DBT[dbt marts]
@@ -53,7 +52,7 @@ uv run pytest                         # unit, dbt and end-to-end tests
 
 ## Limitations
 - Leaving the feed does not prove completion.
-- Collection gaps occur when the scheduler does not run. They are visible in the dashboard and are not filled in afterwards.
+- Snapshots are collected by a scheduler on a personal computer, so there are gaps when it is off.
 - Short observation window. A survival analysis and an overrun model are planned for when enough data exists.
 
 
