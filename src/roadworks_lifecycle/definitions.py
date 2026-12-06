@@ -9,7 +9,7 @@ import httpx
 
 from roadworks_lifecycle.checks import run_checks
 from roadworks_lifecycle.collector import USER_AGENT, collect_snapshot
-from roadworks_lifecycle.export import export_serving
+from roadworks_lifecycle.export import export_quality, export_serving
 from roadworks_lifecycle.load_bronze import load_bronze
 from roadworks_lifecycle.silver import build_silver
 
@@ -69,8 +69,11 @@ def dbt_marts() -> dg.MaterializeResult:
 
 @dg.asset(deps=[dbt_marts])
 def serving_layer() -> dg.MaterializeResult:
-    """Export final tables to Parquet for the dashboard."""
-    return dg.MaterializeResult(metadata=export_serving())
+    """Export final tables and the quality report to Parquet for the dashboard."""
+    counts = export_serving()
+    checks = export_quality()
+    failing = sum(1 for violations in checks.values() if violations)
+    return dg.MaterializeResult(metadata={**counts, "failing_checks": failing})
 
 
 hourly_job = dg.define_asset_job("hourly_pipeline", selection=dg.AssetSelection.all())

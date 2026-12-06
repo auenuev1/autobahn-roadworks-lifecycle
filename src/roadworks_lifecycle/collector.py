@@ -13,7 +13,9 @@ import httpx
 from roadworks_lifecycle.config import DATA_DIR
 
 BASE_URL = "https://verkehr.autobahn.de/o/autobahn"
-USER_AGENT = "roadworks-lifecycle/0.1"
+USER_AGENT = (
+    "roadworks-lifecycle/0.1 (https://github.com/auenuev1/autobahn-roadworks-lifecycle)"
+)
 REQUEST_PAUSE_SECONDS = 0.3
 MAX_RETRIES = 3
 RAW_DIR = DATA_DIR / "raw" / "roadworks"
@@ -63,7 +65,9 @@ def collect_snapshot(
     results: dict[str, str] = {}
     for road in roads:
         try:
-            payload = fetch_json(client, f"{BASE_URL}/{road}/services/roadworks", max_retries)
+            payload = fetch_json(
+                client, f"{BASE_URL}/{road}/services/roadworks", max_retries
+            )
             write_gzip_json(snapshot_dir / f"{road}.json.gz", payload)
             results[road] = "ok"
         except (httpx.HTTPError, ValueError) as exc:
