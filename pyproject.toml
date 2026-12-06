@@ -12,6 +12,7 @@ dependencies = [
     "dagster-webserver>=1.13.31",
     "duckdb>=2.0.1",
     "httpx>=0.29.0",
+    "plotly>=7.2.0",
     "streamlit>=1.67.0",
 ]
 

@@ -2,4 +2,4 @@
 #!/usr/bin/env bash
 export DAGSTER_HOME="$PWD/.dagster_home"
 mkdir -p "$DAGSTER_HOME"
-uv run dagster dev
+caffeinate -is uv run dagster dev

@@ -75,7 +75,10 @@ def serving_layer() -> dg.MaterializeResult:
 
 hourly_job = dg.define_asset_job("hourly_pipeline", selection=dg.AssetSelection.all())
 hourly_schedule = dg.ScheduleDefinition(
-    job=hourly_job, cron_schedule="5 * * * *", execution_timezone="UTC"
+    job=hourly_job,
+    cron_schedule="5 * * * *",
+    execution_timezone="UTC",
+    default_status=dg.DefaultScheduleStatus.RUNNING,
 )
 
 defs = dg.Definitions(
